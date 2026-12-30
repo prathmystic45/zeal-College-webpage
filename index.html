@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeal College of Engineering & Research (ZCOER), Pune</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #14325c;
+      --gold: #f5a623;
+      --gold-dark: #d98e14;
+      --bg: #f4f6f9;
+      --white: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    nav a:hover, nav a.active {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .btn-apply {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-apply:hover {
+      background: var(--gold-dark);
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: var(--white);
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 24px;
+      color: #dbe4f0;
+      font-size: 1.05rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--gold);
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.8rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      border-left: 5px solid var(--gold);
+      padding-left: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Grids & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-top: 4px solid var(--navy);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .stat-card {
+      background: var(--navy);
+      color: var(--white);
+      padding: 24px;
+      border-radius: 10px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .stat-card h2 {
+      color: var(--gold);
+      font-size: 2rem;
+    }
+
+    /* Filter Buttons */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border: 1px solid var(--navy);
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-top: 16px;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Forms */
+    form {
+      background: var(--white);
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--white);
+      padding: 26px;
+      border-radius: 10px;
+      max-width: 480px;
+      width: 100%;
+      position: relative;
+    }
+
+    .close-btn {
+      position: absolute;
+      right: 16px;
+      top: 12px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 20px;
+      border-left: 4px solid var(--gold);
+      border-radius: 6px;
+      display: none;
+      z-index: 3000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 36px 20px 20px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    footer h4 {
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #233b5d;
+      margin-top: 24px;
+      padding-top: 14px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo" onclick="showPage('home', event)">ZCOER <span>PUNE</span></div>
+      <nav id="navbar">
+        <a class="active" data-page="home" onclick="showPage('home', event)">Home</a>
+        <a data-page="about" onclick="showPage('about', event)">About Us</a>
+        <a data-page="departments" onclick="showPage('departments', event)">Departments</a>
+        <a data-page="admissions" onclick="showPage('admissions', event)">Admissions</a>
+        <a data-page="placements" onclick="showPage('placements', event)">Placements</a>
+        <a data-page="campus" onclick="showPage('campus', event)">Campus Life</a>
+        <a data-page="contact" onclick="showPage('contact', event)">Contact Us</a>
+        <button class="btn-apply" onclick="openModal('applyModal')">Apply Now</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. HOME PAGE -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <h1>Zeal College of Engineering & Research</h1>
+      <p>Narhe, Pune | Empowering future engineers with innovation, practical skills, and strong industry placements.</p>
+      <div class="hero-btns">
+        <button class="btn-apply" onclick="showPage('departments', event)">Explore Departments</button>
+        <button class="btn-outline" onclick="showPage('admissions', event)">Admission Process</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="grid" style="margin-bottom: 40px;">
+        <div class="stat-card"><h2>NAAC 'A'</h2><p>Accredited Institute</p></div>
+        <div class="stat-card"><h2>12+</h2><p>Academic Programs</p></div>
+        <div class="stat-card"><h2>90%+</h2><p>Placement Assistance</p></div>
+        <div class="stat-card"><h2>200+</h2><p>Recruiting Companies</p></div>
+      </div>
+
+      <h2 class="section-title">Why Choose ZCOER?</h2>
+      <p class="section-subtitle">A vibrant learning ecosystem located in Narhe, Pune.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Industry-Ready Labs</h3>
+          <p>Modern computing, AI/ML, robotics, and electronics laboratories for hands-on engineering practice.</p>
+        </div>
+        <div class="card">
+          <h3>Strong Placement Cell</h3>
+          <p>Dedicated Training & Placement Cell preparing students for aptitude, coding, and HR interviews.</p>
+        </div>
+        <div class="card">
+          <h3>Holistic Campus Life</h3>
+          <p>Active technical clubs, NSS, sports complexes, cultural fests, and innovation cells.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT US PAGE -->
+  <section id="about" class="page">
+    <div class="container">
+      <h2 class="section-title">About ZCOER</h2>
+      <p class="section-subtitle">Zeal Education Society's flagship engineering institute in Pune.</p>
+      <div class="card" style="margin-bottom: 24px;">
+        <h3>Principal's Message</h3>
+        <p>Welcome to Zeal College of Engineering & Research (ZCOER), Pune. Under the leadership of Dr. Ajit M. Kate, our institute focuses on academic excellence, research culture, and ethical engineering values so every graduate is prepared for global challenges.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Our Vision</h3>
+          <p>To emerge as a premier institute of technical education that nurtures innovative and socially responsible engineers.</p>
+        </div>
+        <div class="card">
+          <h3>Our Mission</h3>
+          <p>To deliver quality engineering education through modern pedagogy, industry collaboration, and continuous skill development.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DEPARTMENTS PAGE -->
+  <section id="departments" class="page">
+    <div class="container">
+      <h2 class="section-title">Academic Departments</h2>
+      <p class="section-subtitle">Filter UG and PG programs offered at ZCOER.</p>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterDepts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterDepts('ug', this)">UG Engineering</button>
+        <button class="filter-btn" onclick="filterDepts('pg', this)">PG / Management</button>
+      </div>
+      <div class="grid" id="deptGrid">
+        <div class="card dept-item" data-cat="ug"><h3>Computer Engineering</h3><p>Focus on software engineering, algorithms, cloud computing, and full-stack development.</p></div>
+        <div class="card dept-item" data-cat="ug"><h3>Information Technology (IT)</h3><p>Database systems, web technologies, networking, and cybersecurity.</p></div>
+        <div class="card dept-item" data-cat="ug"><h3>AI & Data Science (AI-DS)</h3><p>Machine learning, deep learning, big data analytics, and intelligent systems.</p></div>
+        <div class="card dept-item" data-cat="ug"><h3>Electronics & Telecom (EnTC)</h3><p>Embedded systems, VLSI, IoT, and wireless communication networks.</p></div>
+        <div class="card dept-item" data-cat="ug"><h3>Mechanical Engineering</h3><p>Thermal engineering, CAD/CAM, robotics, and automotive systems.</p></div>
+        <div class="card dept-item" data-cat="ug"><h3>Civil Engineering</h3><p>Structural design, smart infrastructure, and sustainable construction.</p></div>
+        <div class="card dept-item" data-cat="ug"><h3>Electrical Engineering</h3><p>Power systems, EV technology, renewable energy, and automation.</p></div>
+        <div class="card dept-item" data-cat="ug"><h3>Robotics & Automation</h3><p>Industrial automation, mechatronics, and smart control systems.</p></div>
+        <div class="card dept-item" data-cat="pg"><h3>M.E. Computer Engineering</h3><p>Advanced research in AI, distributed computing, and security.</p></div>
+        <div class="card dept-item" data-cat="pg"><h3>MBA</h3><p>Specializations in Finance, Marketing, HR, and Business Analytics.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ADMISSIONS PAGE -->
+  <section id="admissions" class="page">
+    <div class="container">
+      <h2 class="section-title">Admissions</h2>
+      <p class="section-subtitle">Eligibility criteria and admission steps for B.Tech / B.E. & PG programs.</p>
+      <table>
+        <thead>
+          <tr><th>Program</th><th>Duration</th><th>Eligibility</th><th>Entrance Exam</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>B.E. / B.Tech</td><td>4 Years</td><td>10+2 with PCM (45% min.)</td><td>MHT-CET / JEE Main</td></tr>
+          <tr><td>Direct Second Year</td><td>3 Years</td><td>Diploma in Engineering</td><td>CAP Merit</td></tr>
+          <tr><td>M.E. / M.Tech</td><td>2 Years</td><td>B.E. / B.Tech in relevant branch</td><td>GATE / Sponsored</td></tr>
+          <tr><td>MBA</td><td>2 Years</td><td>Graduation (50% min.)</td><td>MAH-MBA-CET</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 24px;">
+        <button class="btn-apply" onclick="openModal('applyModal')">Submit Admission Inquiry</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PLACEMENTS PAGE -->
+  <section id="placements" class="page">
+    <div class="container">
+      <h2 class="section-title">Training & Placements</h2>
+      <p class="section-subtitle">Connecting ZCOER talent with leading IT, core, and consulting companies.</p>
+      <div class="grid" style="margin-bottom: 24px;">
+        <div class="stat-card"><h2>₹18 LPA</h2><p>Top Package</p></div>
+        <div class="stat-card"><h2>₹5.2 LPA</h2><p>Average Package</p></div>
+        <div class="stat-card"><h2>200+</h2><p>Annual Recruiters</p></div>
+      </div>
+      <div class="card">
+        <h3>Top Recruiting Partners</h3>
+        <p>TCS • Infosys • Capgemini • Cognizant • Wipro • Persistent Systems • Accenture • LTIMindtree • Tech Mahindra • KPIT</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CAMPUS LIFE PAGE -->
+  <section id="campus" class="page">
+    <div class="container">
+      <h2 class="section-title">Campus Life</h2>
+      <p class="section-subtitle">Beyond classrooms: clubs, sports, fests, and student innovation.</p>
+      <div class="grid">
+        <div class="card"><h3>Technical Clubs</h3><p>Coding club, Robotics club, GDSC, and IEEE student chapters organizing regular hackathons.</p></div>
+        <div class="card"><h3>Cultural Festivals</h3><p>Annual youth fest featuring music, dance, drama, and inter-collegiate competitions.</p></div>
+        <div class="card"><h3>Sports & Fitness</h3><p>Dedicated grounds for cricket, football, volleyball, badminton, and indoor games.</p></div>
+        <div class="card"><h3>Library & Hostels</h3><p>Digital library access, reading halls, cafeteria, and comfortable hostel facilities.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT US PAGE -->
+  <section id="contact" class="page">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-subtitle">Reach out for admissions, campus visits, or general inquiries.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Campus Address</h3>
+          <p><strong>Zeal College of Engineering & Research</strong><br>
+          Survey No. 39, Narhe-Dhayari Road,<br>
+          Narhe, Pune – 411041, Maharashtra, India.</p><br>
+          <p><strong>Phone:</strong> +91 20 6720 6000</p>
+          <p><strong>Email:</strong> admission@zealeducation.com</p>
+        </div>
+        <form onsubmit="handleContact(event)">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" required placeholder="Enter your name" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" required placeholder="Enter your email" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="3" required placeholder="Write your message..."></textarea>
+          </div>
+          <button type="submit" class="btn-apply">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apply Now Modal -->
+  <div id="applyModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('applyModal')">&times;</span>
+      <h3 style="color:var(--navy); margin-bottom:12px;">Admission Inquiry Form</h3>
+      <form onsubmit="handleApply(event)">
+        <div class="form-group">
+          <label>Student Name</label>
+          <input type="text" required placeholder="Enter full name" />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" required placeholder="10-digit mobile number" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Branch</label>
+          <select>
+            <option>Computer Engineering</option>
+            <option>Information Technology</option>
+            <option>AI & Data Science</option>
+            <option>EnTC Engineering</option>
+            <option>Mechanical Engineering</option>
+            <option>Civil Engineering</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-apply" style="width:100%;">Submit Inquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>ZCOER Pune</h4>
+        <p>Zeal Education Society's College of Engineering & Research, Narhe, Pune.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a onclick="showPage('home', event)">Home</a>
+        <a onclick="showPage('about', event)">About Us</a>
+        <a onclick="showPage('departments', event)">Departments</a>
+        <a onclick="showPage('admissions', event)">Admissions</a>
+      </div>
+      <div>
+        <h4>Student Corner</h4>
+        <a onclick="showPage('placements', event)">Placements</a>
+        <a onclick="showPage('campus', event)">Campus Life</a>
+        <a onclick="showPage('contact', event)">Contact Us</a>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 Zeal College of Engineering & Research, Pune. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    function showPage(pageId, event) {
+      if (event) event.preventDefault();
+
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+      // Show selected page
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('active');
+
+      // Update active nav link
+      document.querySe
