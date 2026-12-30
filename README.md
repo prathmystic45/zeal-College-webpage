@@ -1,1 +1,1 @@
-# zeal-College-webpage
+# sahyadri-hotel
